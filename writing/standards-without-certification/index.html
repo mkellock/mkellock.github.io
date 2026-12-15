@@ -82,7 +82,7 @@
       "email": "mailto:matt@kellock.com.au",
       "sameAs": [
         "https://www.linkedin.com/in/mkellock/",
-        "https://bsky.app/profile/mattkellock.bsky.social",
+        "https://bsky.app/profile/kellock.com.au",
         "https://x.com/MattKellock",
         "https://github.com/mkellock"
       ],
@@ -856,7 +856,7 @@ const WRITING_INTRO = "I write for two readers: the directors and executives who
 const SOCIALS = [
   { name: 'LinkedIn', icon: '#icon-linkedin', href: 'https://www.linkedin.com/in/mkellock/', handle: 'linkedin.com/in/mkellock' },
   { name: 'Email', icon: '#icon-envelope', href: 'mailto:matt@kellock.com.au', handle: 'matt@kellock.com.au', mail: true },
-  { name: 'Bluesky', icon: '#icon-bluesky', href: 'https://bsky.app/profile/mattkellock.bsky.social', handle: '@mattkellock.bsky.social' },
+  { name: 'Bluesky', icon: '#icon-bluesky', href: 'https://bsky.app/profile/kellock.com.au', handle: '@kellock.com.au' },
   { name: 'X', icon: '#icon-x-twitter', href: 'https://x.com/MattKellock', handle: '@MattKellock' },
   { name: 'GitHub', icon: '#icon-github', href: 'https://github.com/mkellock', handle: 'github.com/mkellock' }
 ].map(s => ({ ...s, target: s.mail ? '_self' : '_blank', rel: s.mail ? 'noopener' : 'me noopener', label: s.mail ? 'Email Matt Kellock' : s.name + ' (opens in new tab)', srNote: s.mail ? '' : ' (opens in new tab)' }));
@@ -1176,7 +1176,7 @@ class Component extends DCLogic {
     const url = encodeURIComponent(postUrl), txt = encodeURIComponent(post.title);
     // Share analytics: one GA4 "share" event per channel, so the channels that work can be told apart.
     const track = method => { try { if (typeof window.gtag === 'function') window.gtag('event', 'share', { method, content_type: post.type.toLowerCase(), item_id: post.id }); } catch (e) {} };
-    const bskyLine = post.title + ' by @mattkellock.bsky.social';
+    const bskyLine = post.title + ' by @kellock.com.au';
     const bskyText = (bskyLine + ' ' + post.dek).length + postUrl.length + 1 <= 290 ? bskyLine + ' ' + post.dek : bskyLine;
     const muted = 'var(--fg-2)', on = 'var(--fg-accent)';
     const wr = s.page === 'writing' || s.page === 'article', ab = s.page === 'about';
